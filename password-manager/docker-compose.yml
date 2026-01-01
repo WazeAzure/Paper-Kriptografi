@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  server:
+    build: .
+    container_name: dpm_server
+    command: python server.py
+    ports:
+      - "5000:5000"
+    volumes:
+      - server_data:/app
+    restart: unless-stopped
+
+  client_a:
+    build: .
+    container_name: dpm_client_a
+    command: python client.py
+    environment:
+      - SERVER_URL=http://server:5000
+    volumes:
+      - client_a_data:/app
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true
+
+  client_b:
+    build: .
+    container_name: dpm_client_b
+    command: python client.py
+    environment:
+      - SERVER_URL=http://server:5000
+    volumes:
+      - client_b_data:/app
+    depends_on:
+      - server
+    stdin_open: true
+    tty: true
+
+volumes:
+  server_data:
+  client_a_data:
+  client_b_data:

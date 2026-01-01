@@ -1,0 +1,10 @@
+{
+    "edbert": {
+        "share_2": "2|5e2594abc7b4430ce82a2dc57a879f49",
+        "encrypted_blob": {
+            "nonce": "yer4vq7cgQXvv5IjeBhV9A==",
+            "ciphertext": "Ofu6yhK/iWoLFKUbaunuzuC1dxLC1AOhdBpQBdzLcyU8azdMUaYtshqXwhmeD2AkgeE=",
+            "tag": "j3NsQkVEoO7OVTOQ5pjiMA=="
+        }
+    }
+}
